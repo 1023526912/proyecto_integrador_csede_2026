@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {selectBundle,recommend,catalog} from '../src/domain.js';
+const input={profession:'odontologia',goal:'Fotografía dental y marketing',budget:400000,maxHours:16};
+test('recommendations respect budget, hours, profession and catalogue',()=>{const b=selectBundle(input);assert.ok(b.items.length>0);assert.ok(b.total<=input.budget);assert.ok(b.hours<=16);assert.ok(b.items.every(c=>catalog.some(x=>x.id===c.id)&&['ambas','odontologia'].includes(c.profession)));assert.equal(b.total,b.items.reduce((s,c)=>s+c.price,0));});
+test('exhaustive constraints hold over multiple budgets and time limits',()=>{for(const budget of [0,59000,150000,400000,1000000])for(const maxHours of [0,4,16,100]){const b=selectBundle({...input,goal:'IA marketing gestión digital',budget,maxHours});assert.ok(b.total<=budget);assert.ok(b.hours<=maxHours);assert.ok(b.items.length<=3);assert.equal(new Set(b.items.map(c=>c.id)).size,b.items.length);}});
+test('unavailable topic and insufficient budget yield empty results',()=>{assert.equal(selectBundle({...input,goal:'Astronomía cuántica'}).items.length,0);assert.equal(selectBundle({...input,budget:0}).items.length,0);});
+test('invalid numeric values and unsupported professions are rejected',()=>{for(const update of [{budget:-1},{budget:NaN},{maxHours:1.5},{profession:'ingenieria'},{goal:'x'}])assert.throws(()=>selectBundle({...input,...update}));});
+test('proposal contains catalogue prices and deterministic total',async()=>{const r=await recommend(input,{mode:'demo'});assert.equal(r.engine,'demo');assert.ok(r.proposal.includes('Total:'));assert.equal(r.total,r.items.reduce((n,c)=>n+c.price,0));});

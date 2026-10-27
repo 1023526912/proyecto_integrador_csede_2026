@@ -1,0 +1,196 @@
+[
+  {
+    "id": "C01",
+    "profession": "odontologia",
+    "title": "Fotografía dental para tu consulta",
+    "tags": [
+      "fotografia",
+      "estetica",
+      "digital"
+    ],
+    "price": 189000,
+    "hours": 8,
+    "kind": "Curso"
+  },
+  {
+    "id": "C02",
+    "profession": "odontologia",
+    "title": "Comunicación con el paciente odontológico",
+    "tags": [
+      "comunicacion",
+      "pacientes",
+      "servicio"
+    ],
+    "price": 99000,
+    "hours": 4,
+    "kind": "Curso"
+  },
+  {
+    "id": "C03",
+    "profession": "odontologia",
+    "title": "Gestión de consultorios odontológicos",
+    "tags": [
+      "gestion",
+      "ventas",
+      "administracion"
+    ],
+    "price": 249000,
+    "hours": 12,
+    "kind": "Curso"
+  },
+  {
+    "id": "C04",
+    "profession": "odontologia",
+    "title": "Introducción al flujo digital dental",
+    "tags": [
+      "digital",
+      "tecnologia",
+      "odontologia"
+    ],
+    "price": 299000,
+    "hours": 16,
+    "kind": "Curso"
+  },
+  {
+    "id": "C05",
+    "profession": "odontologia",
+    "title": "Marketing para odontólogos",
+    "tags": [
+      "marketing",
+      "ventas",
+      "digital"
+    ],
+    "price": 179000,
+    "hours": 8,
+    "kind": "Curso"
+  },
+  {
+    "id": "C06",
+    "profession": "odontologia",
+    "title": "Guía de organización del consultorio",
+    "tags": [
+      "gestion",
+      "administracion"
+    ],
+    "price": 69000,
+    "hours": 0,
+    "kind": "Libro"
+  },
+  {
+    "id": "C07",
+    "profession": "medicina",
+    "title": "Comunicación clínica centrada en la persona",
+    "tags": [
+      "comunicacion",
+      "pacientes",
+      "servicio"
+    ],
+    "price": 129000,
+    "hours": 6,
+    "kind": "Curso"
+  },
+  {
+    "id": "C08",
+    "profession": "medicina",
+    "title": "Gestión de la consulta médica",
+    "tags": [
+      "gestion",
+      "administracion"
+    ],
+    "price": 219000,
+    "hours": 10,
+    "kind": "Curso"
+  },
+  {
+    "id": "C09",
+    "profession": "medicina",
+    "title": "Lectura crítica de artículos científicos",
+    "tags": [
+      "investigacion",
+      "evidencia",
+      "lectura"
+    ],
+    "price": 199000,
+    "hours": 12,
+    "kind": "Curso"
+  },
+  {
+    "id": "C10",
+    "profession": "medicina",
+    "title": "Marketing ético para profesionales médicos",
+    "tags": [
+      "marketing",
+      "ventas",
+      "digital"
+    ],
+    "price": 169000,
+    "hours": 8,
+    "kind": "Curso"
+  },
+  {
+    "id": "C11",
+    "profession": "medicina",
+    "title": "Manual de productividad para médicos",
+    "tags": [
+      "productividad",
+      "gestion"
+    ],
+    "price": 79000,
+    "hours": 0,
+    "kind": "Libro"
+  },
+  {
+    "id": "C12",
+    "profession": "ambas",
+    "title": "IA aplicada a tareas administrativas en salud",
+    "tags": [
+      "ia",
+      "inteligencia",
+      "artificial",
+      "productividad",
+      "tecnologia"
+    ],
+    "price": 159000,
+    "hours": 6,
+    "kind": "Curso"
+  },
+  {
+    "id": "C13",
+    "profession": "ambas",
+    "title": "Organización de bibliografía científica",
+    "tags": [
+      "investigacion",
+      "evidencia",
+      "productividad"
+    ],
+    "price": 119000,
+    "hours": 5,
+    "kind": "Curso"
+  },
+  {
+    "id": "C14",
+    "profession": "ambas",
+    "title": "Atención al usuario en servicios de salud",
+    "tags": [
+      "comunicacion",
+      "pacientes",
+      "servicio"
+    ],
+    "price": 89000,
+    "hours": 4,
+    "kind": "Curso"
+  },
+  {
+    "id": "C15",
+    "profession": "ambas",
+    "title": "Guía de herramientas digitales en salud",
+    "tags": [
+      "digital",
+      "tecnologia",
+      "ia"
+    ],
+    "price": 59000,
+    "hours": 0,
+    "kind": "Libro"
+  }
+]

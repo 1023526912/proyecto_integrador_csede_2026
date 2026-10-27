@@ -1,0 +1,11 @@
+import test,{after} from 'node:test';import assert from 'node:assert/strict';
+process.env.DB_PATH=':memory:';
+const {handle,list,create,validateLead,metrics,analyze,close}=await import('../src/domain.js');
+after(close);
+const input={name:'Cliente Prueba',profession:'medicina',interest:'Gestión',value:200000,stage:'nuevo',next_date:'2026-10-27',notes:'Pide cursos cortos.'};
+test('CRUD persists, updates and deletes the same prospect',async()=>{list();const l=create(input);assert.ok(list().some(x=>x.id===l.id));await handle({method:'PATCH',path:'/api/leads/'+l.id,body:{stage:'propuesta'}});assert.equal(list().find(x=>x.id===l.id).stage,'propuesta');await handle({method:'DELETE',path:'/api/leads/'+l.id,body:{}});assert.ok(!list().some(x=>x.id===l.id));});
+test('SQLite parameter binding preserves hostile input as text',()=>{const l=create({...input,name:"O'Connor'); DROP TABLE leads;--"});assert.equal(l.name,"O'Connor'); DROP TABLE leads;--");assert.ok(list().length>0);});
+test('date, stage and integer validations reject bad records',()=>{for(const update of [{next_date:'2026-02-30'},{value:-1},{stage:'unknown'},{name:''},{profession:'invalid'}])assert.throws(()=>validateLead({...input,...update}));});
+test('metrics exclude won and lost from the active pipeline',()=>{const result=metrics([{...input,stage:'nuevo',value:100},{...input,stage:'ganado',value:200},{...input,stage:'perdido',value:300}]);assert.equal(result.pipeline,100);assert.equal(result.won,200);assert.equal(result.total,3);});
+test('AI draft uses selected context and does not perform contact',async()=>{const r=await analyze(input,{mode:'demo'});assert.equal(r.engine,'demo');assert.match(r.message,/Cliente Prueba/);assert.match(r.summary,/Pide cursos cortos/);});
+test('missing prospect returns a 404',async()=>{await assert.rejects(handle({method:'PATCH',path:'/api/leads/999999',body:{stage:'ganado'}}),e=>e.status===404);});

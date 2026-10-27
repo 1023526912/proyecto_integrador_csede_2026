@@ -1,0 +1,16 @@
+{
+  "name": "sales-crm-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CRM comercial con inteligencia artificial",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/domain.js && node --check src/ai.js && node --check public/app.js"
+  }
+}
